@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#60B2EB">
+    <title>Beresin - Layanan Kebersihan Profesional</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 7 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <link rel="manifest" href="#" id="manifest">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            padding-bottom: 80px;
+        }
+        
+        :root {
+            --primary-color: #60B2EB;
+            --secondary-color: #FFFFFF;
+            --text-dark: #333;
+            --text-light: #666;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        /* Header */
+        .app-header {
+            background: linear-gradient(135deg, var(--primary-color), #4A9FD8);
+            color: white;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .app-header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            padding: 20px;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), #4A9FD8);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .hero-section h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .hero-section p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        /* Promo Card */
+        .promo-card {
+            background: linear-gradient(135deg, #FFB75E, #ED8F03);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        /* Service Categories */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .category-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+        
+        .category-card i {
+            font-size: 40px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .category-card h5 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 0;
+        }
+        
+        /* Service List */
+        .service-item {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .service-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        
+        .service-info {
+            flex: 1;
+        }
+        
+        .service-info h5 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+        
+        .service-info p {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+        
+        .service-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        /* Button */
+        .btn-primary-custom {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-custom:hover {
+            background: #4A9FD8;
+            transform: scale(1.05);
+        }
+        
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+        
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            padding: 5px;
+            flex: 1;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item.active {
+            color: var(--primary-color);
+        }
+        
+        .nav-item i {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .nav-item span {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        /* Transaction Card */
+        .transaction-card {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .transaction-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .transaction-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background: #FFF3CD;
+            color: #856404;
+        }
+        
+        .status-completed {
+            background: #D4EDDA;
+            color: #155724;
+        }
+        
+        .status-ongoing {
+            background: #D1ECF1;
+            color: #0C5460;
+        }
+        
+        /* Voucher Card */
+        .voucher-card {
+            background: linear-gradient(135deg, var(--primary-color), #4A9FD8);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .voucher-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100%;
+            background: rgba(255,255,255,0.1);
+            transform: skewX(-20deg);
+        }
+        
+        /* Modal */
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+        }
+        
+        .modal-header {
+            background: var(--primary-color);
+            color: white;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        /* Form */
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(96, 178, 235, 0.25);
+        }
+        
+        /* Address Card */
+        .address-card {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .address-card.selected {
+            border-color: var(--primary-color);
+            background: #f0f8ff;
+        }
+        
+        /* Rating */
+        .rating-stars i {
+            font-size: 30px;
+            color: #ddd;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .rating-stars i.active,
+        .rating-stars i:hover {
+            color: #FFD700;
+        }
+        
+        /* Toast Notification */
+        .toast-container {
+            position: fixed;
+            top: 90px;
+            right: 20px;
+            z-index: 9999;
+        }
+        
+        .custom-toast {
+            background: white;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        /* Loading */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Hidden */
+        .d-none {
+            display: none !important;
+        }
+        
+        /* Responsive */
+        @media (max-width: 576px) {
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero-section h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+    
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+    
+    <!-- Header -->
+    <div class="app-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <h1><i class="fas fa-broom"></i> Beresin</h1>
+            <button class="btn btn-light btn-sm" id="notifBtn">
+                <i class="fas fa-bell"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Home Page -->
+        <div id="homePage" class="page">
+            <div class="hero-section">
+                <h2>Bersih, Rapi, Nyaman!</h2>
+                <p>Pesan layanan kebersihan profesional dalam hitungan detik</p>
+            </div>
+            
+            <div class="promo-card">
+                <h5><i class="fas fa-gift"></i> Promo Spesial!</h5>
+                <p class="mb-0">Diskon hingga 30% untuk pelanggan baru. Gunakan kode: <strong>BERESIN30</strong></p>
+            </div>
+            
+            <h4 class="mb-3 fw-bold">Layanan Kami</h4>
+            <div class="category-grid">
+                <div class="category-card" data-category="rumah">
+                    <i class="fas fa-home"></i>
+                    <h5>Bersih Rumah</h5>
+                </div>
+                <div class="category-card" data-category="kamar">
+                    <i class="fas fa-bed"></i>
+                    <h5>Bersih Kamar</h5>
+                </div>
+                <div class="category-card" data-category="cuci">
+                    <i class="fas fa-tshirt"></i>
+                    <h5>Cuci & Setrika</h5>
+                </div>
+                <div class="category-card" data-category="kamarmandi">
+                    <i class="fas fa-bath"></i>
+                    <h5>Bersih Kamar Mandi</h5>
+                </div>
+                <div class="category-card" data-category="kantor">
+                    <i class="fas fa-building"></i>
+                    <h5>Bersih Kantoran</h5>
+                </div>
+                <div class="category-card" data-category="servis">
+                    <i class="fas fa-tools"></i>
+                    <h5>Servis Ringan</h5>
+                </div>
+            </div>
+            
+            <h4 class="mb-3 fw-bold">Layanan Populer</h4>
+            <div id="popularServices"></div>
+        </div>
+        
+        <!-- Services Page -->
+        <div id="servicesPage" class="page d-none">
+            <h4 class="mb-3 fw-bold">Semua Layanan</h4>
+            <div id="servicesList"></div>
+        </div>
+        
+        <!-- Transactions Page -->
+        <div id="transactionsPage" class="page d-none">
+            <h4 class="mb-3 fw-bold">Transaksi Saya</h4>
+            <div id="transactionsList"></div>
+        </div>
+        
+        <!-- Vouchers Page -->
+        <div id="vouchersPage" class="page d-none">
+            <h4 class="mb-3 fw-bold">Voucher Tersedia</h4>
+            <div id="vouchersList"></div>
+        </div>
+    </div>
+    
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-item active" data-page="home">
+            <i class="fas fa-home"></i>
+            <span>Beranda</span>
+        </div>
+        <div class="nav-item" data-page="services">
+            <i class="fas fa-th-large"></i>
+            <span>Layanan</span>
+        </div>
+        <div class="nav-item" data-page="transactions">
+            <i class="fas fa-receipt"></i>
+            <span>Transaksi</span>
+        </div>
+        <div class="nav-item" data-page="vouchers">
+            <i class="fas fa-ticket-alt"></i>
+            <span>Voucher</span>
+        </div>
+    </div>
+    
+    <!-- Order Modal -->
+    <div class="modal fade" id="orderModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Detail Pesanan</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="orderDetails"></div>
+                    
+                    <h6 class="mt-4 mb-3 fw-bold">Pilih Alamat</h6>
+                    <div id="addressList"></div>
+                    <button class="btn btn-outline-primary w-100 mb-3" id="addAddressBtn">
+                        <i class="fas fa-plus"></i> Tambah Alamat Baru
+                    </button>
+                    
+                    <div id="newAddressForm" class="d-none mb-3">
+                        <input type="text" class="form-control mb-2" id="addressLabel" placeholder="Label (cth: Rumah, Kantor)">
+                        <textarea class="form-control mb-2" id="addressText" rows="3" placeholder="Alamat lengkap"></textarea>
+                        <button class="btn btn-primary-custom" id="saveAddressBtn">Simpan Alamat</button>
+                    </div>
+                    
+                    <h6 class="mt-4 mb-3 fw-bold">Pilih Waktu</h6>
+                    <input type="datetime-local" class="form-control mb-3" id="scheduleTime">
+                    
+                    <h6 class="mb-3 fw-bold">Catatan (Opsional)</h6>
+                    <textarea class="form-control mb-3" id="orderNotes" rows="2" placeholder="Tambahkan catatan untuk petugas"></textarea>
+                    
+                    <h6 class="mb-3 fw-bold">Gunakan Voucher</h6>
+                    <select class="form-select mb-3" id="voucherSelect">
+                        <option value="">Tanpa voucher</option>
+                    </select>
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span>Harga Layanan:</span>
+                        <strong id="servicePrice">Rp 0</strong>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span>Diskon:</span>
+                        <strong class="text-success" id="discountAmount">- Rp 0</strong>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="fw-bold">Total:</span>
+                        <strong class="text-primary fs-5" id="totalPrice">Rp 0</strong>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary-custom" id="proceedPaymentBtn">Lanjut ke Pembayaran</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Payment Modal -->
+    <div class="modal fade" id="paymentModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Pilih Metode Pembayaran</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="list-group">
+                        <label class="list-group-item">
+                            <input class="form-check-input me-2" type="radio" name="paymentMethod" value="gopay">
+                            <i class="fab fa-google-wallet text-success"></i> GoPay
+                        </label>
+                        <label class="list-group-item">
+                            <input class="form-check-input me-2" type="radio" name="paymentMethod" value="ovo">
+                            <i class="fas fa-wallet text-purple"></i> OVO
+                        </label>
+                        <label class="list-group-item">
+                            <input class="form-check-input me-2" type="radio" name="paymentMethod" value="dana">
+                            <i class="fas fa-money-bill-wave text-info"></i> DANA
+                        </label>
+                        <label class="list-group-item">
+                            <input class="form-check-input me-2" type="radio" name="paymentMethod" value="bca">
+                            <i class="fas fa-credit-card text-primary"></i> BCA Virtual Account
+                        </label>
+                        <label class="list-group-item">
+                            <input class="form-check-input me-2" type="radio" name="paymentMethod" value="mandiri">
+                            <i class="fas fa-credit-card text-warning"></i> Mandiri Virtual Account
+                        </label>
+                        <label class="list-group-item">
+                            <input class="form-check-input me-2" type="radio" name="paymentMethod" value="cash" checked>
+                            <i class="fas fa-money-bill-alt text-success"></i> Bayar di Tempat (Cash)
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kembali</button>
+                    <button type="button" class="btn btn-primary-custom" id="confirmOrderBtn">Konfirmasi Pesanan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Rating Modal -->
+    <div class="modal fade" id="ratingModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Beri Rating & Ulasan</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p>Bagaimana pengalaman Anda dengan layanan kami?</p>
+                    <div class="rating-stars mb-3">
+                        <i class="fas fa-star" data-rating="1"></i>
+                        <i class="fas fa-star" data-rating="2"></i>
+                        <i class="fas fa-star" data-rating="3"></i>
+                        <i class="fas fa-star" data-rating="4"></i>
+                        <i class="fas fa-star" data-rating="5"></i>
+                    </div>
+                    <textarea class="form-control" id="reviewText" rows="3" placeholder="Tulis ulasan Anda (opsional)"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Lewati</button>
+                    <button type="button" class="btn btn-primary-custom" id="submitRatingBtn">Kirim Rating</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Data Services
+        const servicesData = [
+            { id: 1, name: 'Bersih Rumah Standar', category: 'rumah', price: 150000, duration: '2-3 jam', image: 'https://via.placeholder.com/80/60B2EB/FFFFFF?text=Rumah', description: 'Pembersihan ruang tamu, dapur, dan area umum' },
+            { id: 2, name: 'Bersih Rumah Premium', category: 'rumah', price: 250000, duration: '3-4 jam', image: 'https://via.placeholder.com/80/60B2EB/FFFFFF?text=Rumah+Pro', description: 'Pembersihan menyeluruh semua ruangan' },
+            { id: 3, name: 'Bersih Kamar Kos', category: 'kamar', price: 75000, duration: '1-2 jam', image: 'https://via.placeholder.com/80/60B2EB/FFFFFF?text=Kamar', description: 'Pembersihan kamar, rapihkan tempat tidur' },
+            { id: 4, name: 'Bersih Kamar Premium', category: 'kamar', price: 120000, duration: '2-3 jam', image: 'https://via.placeholder.com/80/60B2EB/FFFFFF?text=Kamar+Pro', description: 'Pembersihan kamar + lemari + jendela' },
+            { id: 5, name: 'Cuci & Setrika Reguler', category: 'cuci', price: 30000, duration: '1 hari', image: 'https://via.placeholder.com/80/60B2EB/FFFFFF?text=Cuci', description: 'Per kg, cuci dan setrika rapi' },
+            { id: 6, name: 'Cuci & Setrika Express', category: 'cuci', price: 50000, duration: '6 jam', image: 'https://via.placeholder.com/80/60B2EB/FFFFFF?text=Express', description: 'Per kg, selesai dalam 6 jam' },
+            { id: 7, name: 'Bersih Kamar Mandi', category: 'kamarmandi', price: 60000, duration: '1 jam', image: 'https://via.placeholder.com/80/60B2EB/FFFFFF?text=KM', description: 'Pembersihan kamar mandi menyeluruh' },
+            { id: 8, name: 'Bersih Kamar Mandi Premium', category: 'kamarmandi', price: 100000, duration: '1-2 jam', image: 'https://via.placeholder.com/80/60B2EB/FFFFFF?text=KM+Pro', description: 'Termasuk kerak dan jamur membandel' },
+            { id: 9, name: 'Bersih Kantor Kecil', category: 'kantor', price: 200000, duration: '2-3 jam', image: 'https://via.placeholder.com/80/60B2EB/FFFFFF?text=Kantor', description: 'Untuk ruang kantor < 50m²' },
+            { id: 10, name: 'Bersih Kantor Besar', category: 'kantor', price: 500000, duration: '4-6 jam', image: 'https://via.placeholder.com/80/60B2EB/FFFFFF?text=Kantor+XL', description: 'Untuk ruang kantor > 50m²' },
+            { id: 11, name: 'Servis AC', category: 'servis', price: 80000, duration: '1 jam', image: 'https://via.placeholder.com/80/60B2EB/FFFFFF?text=AC', description: 'Cuci dan servis AC per unit' },
+            { id: 12, name: 'Servis Kulkas', category: 'servis', price: 100000, duration: '1-2 jam', image: 'https://via.placeholder.com/80/60B2EB/FFFFFF?text=Kulkas', description: 'Pembersihan dan servis kulkas' }
+        ];
+        
+        // Data Vouchers
+        const vouchersData = [
+            { id: 1, code: 'BERESIN30', discount: 30, description: 'Diskon 30% untuk pelanggan baru', minOrder: 100000 },
+            { id: 2, code: 'HEMAT20', discount: 20, description: 'Diskon 20% semua layanan', minOrder: 150000 },
+            { id: 3, code: 'WEEKEND15', discount: 15, description: 'Diskon 15% khusus weekend', minOrder: 75000 },
+            { id: 4, code: 'LOYAL10', discount: 10, description: 'Diskon 10% pelanggan setia', minOrder: 50000 }
+        ];
+        
+        // State
+        let currentPage = 'home';
+        let selectedService = null;
+        let selectedAddress = null;
+        let selectedVoucher = null;
+        let selectedRating = 0;
+        let currentOrderId = null;
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeApp();
+            renderPopularServices();
+            renderAllServices();
+            renderVouchers();
+            renderTransactions();
+            setupEventListeners();
+            animateOnLoad();
+        });
+        
+        function initializeApp() {
+            // Initialize localStorage
+            if (!localStorage.getItem('beresin_addresses')) {
+                localStorage.setItem('beresin_addresses', JSON.stringify([]));
+            }
+            if (!localStorage.getItem('beresin_orders')) {
+                localStorage.setItem('beresin_orders', JSON.stringify([]));
+            }
+            
+            // Set minimum datetime to now
+            const now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+            document.getElementById('scheduleTime').min = now.toISOString().slice(0, 16);
+        }
+        
+        function animateOnLoad() {
+            anime({
+                targets: '.category-card',
+                translateY: [50, 0],
+                opacity: [0, 1],
+                delay: anime.stagger(100),
+                duration: 800,
+                easing: 'easeOutExpo'
+            });
+            
+            anime({
+                targets: '.hero-section',
+                translateY: [-30, 0],
+                opacity: [0, 1],
+                duration: 1000,
+                easing: 'easeOutExpo'
+            });
+        }
+        
+        function setupEventListeners() {
+            // Bottom navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const page = item.dataset.page;
+                    switchPage(page);
+                });
+            });
+            
+            // Category cards
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const category = card.dataset.category;
+                    switchPage('services');
+                    filterServicesByCategory(category);
+                });
+            });
+            
+            // Add address button
+            document.getElementById('addAddressBtn').addEventListener('click', () => {
+                document.getElementById('newAddressForm').classList.toggle('d-none');
+            });
+            
+            // Save address button
+            document.getElementById('saveAddressBtn').addEventListener('click', saveAddress);
+            
+            // Proceed to payment
+            document.getElementById('proceedPaymentBtn').addEventListener('click', () => {
+                if (!selectedAddress) {
+                    showToast('Pilih alamat terlebih dahulu', 'warning');
+                    return;
+                }
+                
+                const scheduleTime = document.getElementById('scheduleTime').value;
+                if (!scheduleTime) {
+                    showToast('Pilih waktu kedatangan', 'warning');
+                    return;
+                }
+                
+                const orderModal = bootstrap.Modal.getInstance(document.getElementById('orderModal'));
+                orderModal.hide();
+                
+                const paymentModal = new bootstrap.Modal(document.getElementById('paymentModal'));
+                paymentModal.show();
+            });
+            
+            // Confirm order
+            document.getElementById('confirmOrderBtn').addEventListener('click', confirmOrder);
+            
+            // Voucher select
+            document.getElementById('voucherSelect').addEventListener('change', (e) => {
+                const voucherId = parseInt(e.target.value);
+                selectedVoucher = vouchersData.find(v => v.id === voucherId) || null;
+                updateOrderTotal();
+            });
+            
+            // Rating stars
+            document.querySelectorAll('.rating-stars i').forEach(star => {
+                star.addEventListener('click', () => {
+                    selectedRating = parseInt(star.dataset.rating);
+                    updateStarRating();
+                });
+                
+                star.addEventListener('mouseenter', () => {
+                    const rating = parseInt(star.dataset.rating);
+                    highlightStars(rating);
+                });
+            });
+            
+            document.querySelector('.rating-stars').addEventListener('mouseleave', () => {
+                highlightStars(selectedRating);
+            });
+            
+            // Submit rating
+            document.getElementById('submitRatingBtn').addEventListener('click', submitRating);
+            
+            // Notification button
+            document.getElementById('notifBtn').addEventListener('click', () => {
+                showToast('Tidak ada notifikasi baru', 'info');
+            });
+        }
+        
+        function switchPage(page) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => p.classList.add('d-none'));
+            
+            // Show selected page
+            document.getElementById(page + 'Page').classList.remove('d-none');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.page === page) {
+                    item.classList.add('active');
+                }
+            });
+            
+            currentPage = page;
+            
+            // Animate page transition
+            anime({
+                targets: `#${page}Page`,
+                translateY: [20, 0],
+                opacity: [0, 1],
+                duration: 500,
+                easing: 'easeOutQuad'
+            });
+            
+            // Refresh transactions if on transactions page
+            if (page === 'transactions') {
+                renderTransactions();
+            }
+        }
+        
+        function renderPopularServices() {
+            const popular = servicesData.slice(0, 3);
+            const html = popular.map(service => createServiceCard(service)).join('');
+            document.getElementById('popularServices').innerHTML = html;
+        }
+        
+        function renderAllServices() {
+            const html = servicesData.map(service => createServiceCard(service)).join('');
+            document.getElementById('servicesList').innerHTML = html;
+        }
+        
+        function createServiceCard(service) {
+            return `
+                <div class="service-item" data-service-id="${service.id}">
+                    <img src="${service.image}" alt="${service.name}">
+                    <div class="service-info">
+                        <h5>${service.name}</h5>
+                        <p><i class="far fa-clock"></i> ${service.duration}</p>
+                        <p class="service-price">Rp ${service.price.toLocaleString('id-ID')}</p>
+                    </div>
+                    <button class="btn btn-primary-custom btn-sm" onclick="orderService(${service.id})">
+                        Pesan
+                    </button>
+                </div>
+            `;
+        }
+        
+        function filterServicesByCategory(category) {
+            const filtered = servicesData.filter(s => s.category === category);
+            const html = filtered.map(service => createServiceCard(service)).join('');
+            document.getElementById('servicesList').innerHTML = html;
+            
+            anime({
+                targets: '.service-item',
+                translateX: [-30, 0],
+                opacity: [0, 1],
+                delay: anime.stagger(100),
+                duration: 600,
+                easing: 'easeOutQuad'
+            });
+        }
+        
+        function orderService(serviceId) {
+            selectedService = servicesData.find(s => s.id === serviceId);
+            
+            // Populate order details
+            document.getElementById('orderDetails').innerHTML = `
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <img src="${selectedService.image}" alt="${selectedService.name}" style="width: 80px; height: 80px; border-radius: 10px;">
+                    <div>
+                        <h5 class="mb-1">${selectedService.name}</h5>
+                        <p class="mb-0 text-muted"><i class="far fa-clock"></i> ${selectedService.duration}</p>
+                        <p class="mb-0 small text-muted">${selectedService.description}</p>
+                    </div>
+                </div>
+            `;
+            
+            // Load addresses
+            renderAddressList();
+            
+            // Load vouchers
+            populateVoucherSelect();
+            
+            // Reset selections
+            selectedAddress = null;
+            selectedVoucher = null;
+            document.getElementById('voucherSelect').value = '';
+            
+            // Update prices
+            updateOrderTotal();
+            
+            // Show modal
+            const modal = new bootstrap.Modal(document.getElementById('orderModal'));
+            modal.show();
+        }
+        
+        function renderAddressList() {
+            const addresses = JSON.parse(localStorage.getItem('beresin_addresses') || '[]');
+            
+            if (addresses.length === 0) {
+                document.getElementById('addressList').innerHTML = '<p class="text-muted">Belum ada alamat tersimpan</p>';
+                return;
+            }
+            
+            const html = addresses.map((addr, index) => `
+                <div class="address-card ${selectedAddress === index ? 'selected' : ''}" onclick="selectAddress(${index})">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="mb-1"><i class="fas fa-map-marker-alt"></i> ${addr.label}</h6>
+                            <p class="mb-0 small">${addr.address}</p>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteAddress(${index}, event)">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('addressList').innerHTML = html;
+        }
+        
+        function selectAddress(index) {
+            selectedAddress = index;
+            renderAddressList();
+        }
+        
+        function saveAddress() {
+            const label = document.getElementById('addressLabel').value.trim();
+            const address = document.getElementById('addressText').value.trim();
+            
+            if (!label || !address) {
+                showToast('Lengkapi data alamat', 'warning');
+                return;
+            }
+            
+            const addresses = JSON.parse(localStorage.getItem('beresin_addresses') || '[]');
+            addresses.push({ label, address });
+            localStorage.setItem('beresin_addresses', JSON.stringify(addresses));
+            
+            document.getElementById('addressLabel').value = '';
+            document.getElementById('addressText').value = '';
+            document.getElementById('newAddressForm').classList.add('d-none');
+            
+            renderAddressList();
+            showToast('Alamat berhasil disimpan', 'success');
+        }
+        
+        function deleteAddress(index, event) {
+            event.stopPropagation();
+            
+            if (confirm('Hapus alamat ini?')) {
+                const addresses = JSON.parse(localStorage.getItem('beresin_addresses') || '[]');
+                addresses.splice(index, 1);
+                localStorage.setItem('beresin_addresses', JSON.stringify(addresses));
+                
+                if (selectedAddress === index) {
+                    selectedAddress = null;
+                }
+                
+                renderAddressList();
+                showToast('Alamat dihapus', 'info');
+            }
+        }
+        
+        function populateVoucherSelect() {
+            const select = document.getElementById('voucherSelect');
+            const options = vouchersData.map(v => 
+                `<option value="${v.id}">${v.code} - ${v.discount}% off (Min. Rp ${v.minOrder.toLocaleString('id-ID')})</option>`
+            ).join('');
+            select.innerHTML = '<option value="">Tanpa voucher</option>' + options;
+        }
+        
+        function updateOrderTotal() {
+            if (!selectedService) return;
+            
+            const basePrice = selectedService.price;
+            let discount = 0;
+            
+            if (selectedVoucher && basePrice >= selectedVoucher.minOrder) {
+                discount = Math.floor(basePrice * selectedVoucher.discount / 100);
+            }
+            
+            const total = basePrice - discount;
+            
+            document.getElementById('servicePrice').textContent = `Rp ${basePrice.toLocaleString('id-ID')}`;
+            document.getElementById('discountAmount').textContent = `- Rp ${discount.toLocaleString('id-ID')}`;
+            document.getElementById('totalPrice').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+        
+        function confirmOrder() {
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked');
+            
+            if (!paymentMethod) {
+                showToast('Pilih metode pembayaran', 'warning');
+                return;
+            }
+            
+            showLoading(true);
+            
+            // Simulate processing
+            setTimeout(() => {
+                const addresses = JSON.parse(localStorage.getItem('beresin_addresses') || '[]');
+                const orders = JSON.parse(localStorage.getItem('beresin_orders') || '[]');
+                
+                const order = {
+                    id: Date.now(),
+                    service: selectedService,
+                    address: addresses[selectedAddress],
+                    scheduleTime: document.getElementById('scheduleTime').value,
+                    notes: document.getElementById('orderNotes').value,
+                    voucher: selectedVoucher,
+                    paymentMethod: paymentMethod.value,
+                    total: selectedService.price - (selectedVoucher && selectedService.price >= selectedVoucher.minOrder ? Math.floor(selectedService.price * selectedVoucher.discount / 100) : 0),
+                    status: 'pending',
+                    createdAt: new Date().toISOString(),
+                    rating: null,
+                    review: null
+                };
+                
+                orders.unshift(order);
+                localStorage.setItem('beresin_orders', JSON.stringify(orders));
+                
+                showLoading(false);
+                
+                const paymentModal = bootstrap.Modal.getInstance(document.getElementById('paymentModal'));
+                paymentModal.hide();
+                
+                showToast('Pesanan berhasil dibuat!', 'success');
+                
+                // Simulate order status changes
+                simulateOrderProgress(order.id);
+                
+                switchPage('transactions');
+            }, 1500);
+        }
+        
+        function simulateOrderProgress(orderId) {
+            // Change to ongoing after 3 seconds
+            setTimeout(() => {
+                updateOrderStatus(orderId, 'ongoing');
+                showToast('Petugas sedang menuju lokasi Anda', 'info');
+            }, 3000);
+            
+            // Change to completed after 10 seconds
+            setTimeout(() => {
+                updateOrderStatus(orderId, 'completed');
+                showToast('Layanan selesai! Berikan rating Anda', 'success');
+                
+                currentOrderId = orderId;
+                const modal = new bootstrap.Modal(document.getElementById('ratingModal'));
+                modal.show();
+            }, 10000);
+        }
+        
+        function updateOrderStatus(orderId, status) {
+            const orders = JSON.parse(localStorage.getItem('beresin_orders') || '[]');
+            const order = orders.find(o => o.id === orderId);
+            
+            if (order) {
+                order.status = status;
+                localStorage.setItem('beresin_orders', JSON.stringify(orders));
+                renderTransactions();
+            }
+        }
+        
+        function renderTransactions() {
+            const orders = JSON.parse(localStorage.getItem('beresin_orders') || '[]');
+            
+            if (orders.length === 0) {
+                document.getElementById('transactionsList').innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="fas fa-receipt fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">Belum ada transaksi</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const html = orders.map(order => `
+                <div class="transaction-card">
+                    <div class="transaction-header">
+                        <div>
+                            <h6 class="mb-1">${order.service.name}</h6>
+                            <small class="text-muted">${new Date(order.createdAt).toLocaleDateString('id-ID', { 
+                                day: 'numeric', 
+                                month: 'long', 
+                                year: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit'
+                            })}</small>
+                        </div>
+                        <span class="transaction-status status-${order.status}">
+                            ${order.status === 'pending' ? 'Menunggu' : order.status === 'ongoing' ? 'Berlangsung' : 'Selesai'}
+                        </span>
+                    </div>
+                    <div class="mb-2">
+                        <small><i class="fas fa-map-marker-alt"></i> ${order.address.label}</small>
+                    </div>
+                    <div class="mb-2">
+                        <small><i class="far fa-calendar"></i> ${new Date(order.scheduleTime).toLocaleString('id-ID')}</small>
+                    </div>
+                    ${order.voucher ? `<div class="mb-2"><small class="text-success"><i class="fas fa-ticket-alt"></i> ${order.voucher.code} (-${order.voucher.discount}%)</small></div>` : ''}
+                    <div class="d-flex justify-content-between align-items-center mt-2">
+                        <strong class="text-primary">Rp ${order.total.toLocaleString('id-ID')}</strong>
+                        ${order.status === 'completed' && !order.rating ? 
+                            `<button class="btn btn-sm btn-primary-custom" onclick="showRatingModal(${order.id})">Beri Rating</button>` : 
+                            order.rating ? `<div class="text-warning"><i class="fas fa-star"></i> ${order.rating}/5</div>` : ''}
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('transactionsList').innerHTML = html;
+        }
+        
+        function showRatingModal(orderId) {
+            currentOrderId = orderId;
+            selectedRating = 0;
+            document.getElementById('reviewText').value = '';
+            updateStarRating();
+            
+            const modal = new bootstrap.Modal(document.getElementById('ratingModal'));
+            modal.show();
+        }
+        
+        function updateStarRating() {
+            highlightStars(selectedRating);
+        }
+        
+        function highlightStars(rating) {
+            document.querySelectorAll('.rating-stars i').forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+        
+        function submitRating() {
+            if (selectedRating === 0) {
+                showToast('Pilih rating terlebih dahulu', 'warning');
+                return;
+            }
+            
+            const review = document.getElementById('reviewText').value.trim();
+            const orders = JSON.parse(localStorage.getItem('beresin_orders') || '[]');
+            const order = orders.find(o => o.id === currentOrderId);
+            
+            if (order) {
+                order.rating = selectedRating;
+                order.review = review;
+                localStorage.setItem('beresin_orders', JSON.stringify(orders));
+                
+                const modal = bootstrap.Modal.getInstance(document.getElementById('ratingModal'));
+                modal.hide();
+                
+                showToast('Terima kasih atas rating Anda!', 'success');
+                renderTransactions();
+            }
+        }
+        
+        function renderVouchers() {
+            const html = vouchersData.map(voucher => `
+                <div class="voucher-card">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h5 class="mb-2"><i class="fas fa-gift"></i> ${voucher.code}</h5>
+                            <p class="mb-1">${voucher.description}</p>
+                            <small>Min. pembelian: Rp ${voucher.minOrder.toLocaleString('id-ID')}</small>
+                        </div>
+                        <div class="text-end">
+                            <h3 class="mb-0">${voucher.discount}%</h3>
+                            <small>OFF</small>
+                        </div>
+                    </div>
+                    <button class="btn btn-light btn-sm mt-3" onclick="copyVoucherCode('${voucher.code}')">
+                        <i class="fas fa-copy"></i> Salin Kode
+                    </button>
+                </div>
+            `).join('');
+            
+            document.getElementById('vouchersList').innerHTML = html;
+        }
+        
+        function copyVoucherCode(code) {
+            navigator.clipboard.writeText(code).then(() => {
+                showToast(`Kode ${code} berhasil disalin!`, 'success');
+            });
+        }
+        
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = 'toast custom-toast show';
+            toast.setAttribute('role', 'alert');
+            
+            const icon = type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle';
+            const color = type === 'success' ? 'success' : type === 'warning' ? 'warning' : 'info';
+            
+            toast.innerHTML = `
+                <div class="toast-body">
+                    <i class="fas fa-${icon} text-${color} me-2"></i>
+                    ${message}
+                </div>
+            `;
+            
+            document.querySelector('.toast-container').appendChild(toast);
+            
+            anime({
+                targets: toast,
+                translateX: [300, 0],
+                opacity: [0, 1],
+                duration: 500,
+                easing: 'easeOutQuad'
+            });
+            
+            setTimeout(() => {
+                anime({
+                    targets: toast,
+                    translateX: [0, 300],
+                    opacity: [1, 0],
+                    duration: 500,
+                    easing: 'easeInQuad',
+                    complete: () => toast.remove()
+                });
+            }, 3000);
+        }
+        
+        function showLoading(show) {
+            const overlay = document.getElementById('loadingOverlay');
+            overlay.style.display = show ? 'flex' : 'none';
+        }
+        
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                const swCode = `
+                    const CACHE_NAME = 'beresin-v1';
+                    const urlsToCache = ['/'];
+                    
+                    self.addEventListener('install', event => {
+                        event.waitUntil(
+                            caches.open(CACHE_NAME)
+                                .then(cache => cache.addAll(urlsToCache))
+                        );
+                    });
+                    
+                    self.addEventListener('fetch', event => {
+                        event.respondWith(
+                            caches.match(event.request)
+                                .then(response => response || fetch(event.request))
+                        );
+                    });
+                `;
+                
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+                
+                navigator.serviceWorker.register(swUrl)
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed'));
+            });
+        }
+        
+        // Web App Manifest
+        const manifest = {
+            name: 'Beresin',
+            short_name: 'Beresin',
+            description: 'Layanan Kebersihan Profesional',
+            start_url: '/',
+            display: 'standalone',
+            background_color: '#FFFFFF',
+            theme_color: '#60B2EB',
+            icons: [
+                {
+                    src: 'https://via.placeholder.com/192/60B2EB/FFFFFF?text=B',
+                    sizes: '192x192',
+                    type: 'image/png'
+                },
+                {
+                    src: 'https://via.placeholder.com/512/60B2EB/FFFFFF?text=B',
+                    sizes: '512x512',
+                    type: 'image/png'
+                }
+            ]
+        };
+        
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const manifestURL = URL.createObjectURL(manifestBlob);
+        document.getElementById('manifest').href = manifestURL;
+    </script>
+</body>
+</html>
